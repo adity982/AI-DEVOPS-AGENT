@@ -27,7 +27,7 @@ export default function Home() {
       setResponse(result.data.response);
     } catch (error) {
       console.error("Error fetching data from backend:", error);
-      setResponse("Error: Could not get a response from the agent.");
+      setResponse(`Error: ${error.response?.data?.detail ?? "Could not get a response from the agent."}`);
     } finally {
       setIsLoading(false);
     }

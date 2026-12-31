@@ -47,7 +47,10 @@ npm install
 3. Set up the backend:
 ```bash
 cd backend
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env             # then set GOOGLE_API_KEY
 ```
 
 ### Running the Application
@@ -55,7 +58,7 @@ pip install -r requirements.txt
 1. Start the backend server:
 ```bash
 cd backend
-python main.py
+uvicorn main:app --reload --port 8000
 ```
 
 2. In a new terminal, start the frontend development server:
@@ -68,8 +71,18 @@ The application will be available at [http://localhost:3000](http://localhost:30
 
 ## 🔧 Configuration
 
-- Frontend configuration can be modified in `next.config.mjs`
-- Backend settings can be adjusted in the Python configuration files
+- **Frontend:** set `NEXT_PUBLIC_API_URL` (for example `http://localhost:8000`) in `frontend/.env.local`.
+- **Backend:** `GOOGLE_API_KEY` is required; `GEMINI_MODEL` is optional and defaults to `gemini-2.5-flash` (`gemini-1.5-flash` has been retired).
+
+## 🧪 Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+The tests stub the Gemini call, so they need no API key or network. CI runs them on every push and pull request.
 
 ## 📝 API Documentation
 
